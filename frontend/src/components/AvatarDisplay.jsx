@@ -7,6 +7,7 @@ import {
   renderOutfitPattern,
   renderFaceExtra,
   renderHat,
+  SKIN_TONED_HATS,
   renderAccessory,
   renderPet,
   renderPetExtras,
@@ -220,7 +221,7 @@ function SvgAvatar({ config, size }) {
 
       {/* Hat (on top of hair) — shifted & scaled to align with head shape */}
       <g transform={FULL_FACE_HATS.has(hatStyle) ? fullFaceHatTransform(headShape, off.width) : headTransform(off.hat, off.width)}>
-        {renderHat(hatStyle, hatColor)}
+        {renderHat(hatStyle, SKIN_TONED_HATS.has(hatStyle) ? headColor : hatColor)}
       </g>
 
       {/* Accessories (front-facing, not cape/wings/sword) — scaled to body width */}

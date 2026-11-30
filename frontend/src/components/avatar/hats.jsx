@@ -48,6 +48,10 @@ function HelmetShade({ d, metal = false }) {
   );
 }
 
+/* Hats that are really body parts (e.g. ears): drawn in the avatar's skin
+   colour instead of the hat colour, so they always match the face. */
+export const SKIN_TONED_HATS = new Set(['masters_ears']);
+
 export function renderHat(style, color) {
   switch (style) {
     case 'crown':

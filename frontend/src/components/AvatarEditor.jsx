@@ -5,6 +5,7 @@ import { api } from '../api/client';
 import { useAuth } from '../hooks/useAuth';
 import AvatarDisplay from './AvatarDisplay';
 import { renderPet, renderPetExtras, buildPetColors } from './avatar/pets';
+import { SKIN_TONED_HATS } from './avatar/hats';
 import { Save, Loader2, ChevronLeft, ChevronRight, Lock, Heart, Star, Crosshair, ArrowLeft } from 'lucide-react';
 
 const HEAD_OPTIONS = [
@@ -190,6 +191,13 @@ const SKIN_COLORS = [
   '#e8b88a', '#d4a373', '#c68642', '#a67c52',
   '#8d5524', '#6b3a2a', '#4a2912', '#3b1f0e',
   '#f0c4a8', '#d4956a', '#b07848', '#8a6642',
+];
+
+// Non-human tones: greens (Master Ears), blues, purples, reds, greys
+const FANTASY_SKIN_COLORS = [
+  '#a8c686', '#8fae6b', '#6f8f4e', '#4f6b38',
+  '#8ecae6', '#5b9bd5', '#b39ddb', '#7e57c2',
+  '#e57373', '#b5473a', '#c9c9c9', '#8a8f98',
 ];
 
 const HAIR_COLORS = [
@@ -631,6 +639,8 @@ function CategoryContent({ category, config, set, lockedByCategory, onPreview, o
         <div className="space-y-3">
           <p className="text-muted text-xs font-medium">Colour</p>
           <ColorSwatch colors={SKIN_COLORS} selected={config.head_color} onSelect={(v) => set('head_color', v)} />
+          <p className="text-muted text-xs font-medium">Fantasy</p>
+          <ColorSwatch colors={FANTASY_SKIN_COLORS} selected={config.head_color} onSelect={(v) => set('head_color', v)} />
         </div>
       );
     case 'hair':
@@ -693,8 +703,14 @@ function CategoryContent({ category, config, set, lockedByCategory, onPreview, o
         <div className="space-y-3">
           <p className="text-muted text-xs font-medium">Style</p>
           <ShapeSelector options={HAT_OPTIONS} selected={config.hat} onSelect={(v) => set('hat', v)} lockedItems={locked} configKey="hat" {...previewProps} />
-          <p className="text-muted text-xs font-medium">Colour</p>
-          <ColorSwatch colors={HAT_COLORS} selected={config.hat_color} onSelect={(v) => set('hat_color', v)} />
+          {SKIN_TONED_HATS.has(config.hat) ? (
+            <p className="text-muted text-xs">Matches your skin colour — change it in the Skin tab.</p>
+          ) : (
+            <>
+              <p className="text-muted text-xs font-medium">Colour</p>
+              <ColorSwatch colors={HAT_COLORS} selected={config.hat_color} onSelect={(v) => set('hat_color', v)} />
+            </>
+          )}
         </div>
       );
     case 'face':
